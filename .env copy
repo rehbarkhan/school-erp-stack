@@ -1,5 +1,5 @@
 
-
+BASE_IMAGE=base:v1
 DB_HOST=db
 DB_NAME=appdb
 DB_PORT=3306

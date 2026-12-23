@@ -6,6 +6,7 @@ django-admin migrate --settings=erp.settings
 
 echo "Collecting static files"
 django-admin collectstatic --noinput --settings=erp.settings
+
 echo "Starting development web server..."
 
 mod_wsgi-express start-server \
