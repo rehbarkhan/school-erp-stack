@@ -1,0 +1,51 @@
+
+
+services:
+  web:
+    container_name: web
+    build:
+      context: .
+      dockerfile: tools/dockerfiles/Dockerfile.app
+      args:
+        - BASE_IMAGE
+    env_file:
+      - ./.env
+    command: [
+      "/home/web/src/tools/scripts/wait_db.sh",
+      "/home/web/src/tools/scripts/dev_web.sh"
+    ]
+    volumes:
+      - .:/home/web/src
+    ports:
+      - "8080:8080"
+    networks:
+      - localnet
+    depends_on:
+      - db
+  
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: appdb
+      MARIADB_USER: appuser
+      MARIADB_PASSWORD: apppass
+      MARIADB_ROOT_PASSWORD: approotpass
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - localnet
+
+networks:
+  localnet:
+
+volumes:
+  mariadb_data:
