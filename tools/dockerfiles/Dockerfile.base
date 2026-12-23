@@ -3,7 +3,7 @@ ENV PYTHONUNBUFFERED=1
 
 COPY tools/pkg/requirements.txt /requirements.txt
 
-RUN apk add --update --no-cache build-base musl-dev libffi-dev apache2-dev && \
+RUN apk add --update --no-cache build-base musl-dev libffi-dev apache2-dev apache2 && \
     python3.14 -m pip install --upgrade pip && \
     python3.14 -m pip install --no-cache-dir -r /requirements.txt && \
     rm -rf /requirements.txt && \

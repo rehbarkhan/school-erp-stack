@@ -14,4 +14,4 @@ mod_wsgi-express start-server \
   --url-alias /assets ./static_root \
   --reload-on-changes \
   --log-to-terminal \
-  --port 8000
+  --port 8080

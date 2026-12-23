@@ -1,4 +1,8 @@
 
+DEBUG=1     # 1 true, 0 false
+SECRET_KEY=django-insecure-p^u2jhqx6ec)+_fd8%y_!evg2qgl(gv3ljwjt2)54vx)^ncour
+ALLOWED_HOSTS=*
+
 BASE_IMAGE=base:v1
 DB_HOST=db
 DB_NAME=appdb
