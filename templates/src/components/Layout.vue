@@ -2,11 +2,20 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { FwbSidebar, FwbSidebarLogo, FwbSidebarItem, FwbSidebarItemGroup, FwbButton } from 'flowbite-vue'
+import { LayoutDashboard, LogOut, Menu, User, Users, ShieldCheck } from '@lucide/vue'
 
 // Add an entry here after adding its child route (use the route's name)
-// `icon` is the path of a 24x24 outline SVG
-const items = [
-  { name: 'dashboard', label: 'Dashboard', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+// `heading` is optional, `icon` is a Lucide component
+const sections = [
+  {
+    items: [{ name: 'dashboard', label: 'Dashboard', icon: LayoutDashboard }],
+  },
+  {
+    heading: 'Accounts',
+    items: [
+      { name: 'user', label: 'Users', icon: User },
+    ],
+  },
 ]
 
 const logo = `${import.meta.env.BASE_URL}favicon.ico`
@@ -35,29 +44,35 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       <FwbSidebar>
         <FwbSidebarLogo name="My App" :logo="logo" tag="router-link" :link="{ name: 'dashboard' }" />
 
-        <FwbSidebarItem
-          v-for="item in items"
-          :key="item.name"
-          tag="router-link"
-          :link="{ name: item.name }"
-          class="rounded-none!"
-          :class="route.name === item.name && 'bg-gray-200 dark:bg-gray-700'"
-          @click="open = false"
+        <FwbSidebarItemGroup
+          v-for="(section, index) in sections"
+          :key="section.heading ?? index"
+          :border="index > 0"
         >
-          <template #icon>
-            <svg class="h-5 w-5 text-gray-500 dark:text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path :d="item.icon" />
-            </svg>
-          </template>
-          {{ item.label }}
-        </FwbSidebarItem>
+          <li v-if="section.heading" class="px-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            {{ section.heading }}
+          </li>
+
+          <FwbSidebarItem
+            v-for="item in section.items"
+            :key="item.name"
+            tag="router-link"
+            :link="{ name: item.name }"
+            class="rounded-none!"
+            :class="route.name === item.name && 'bg-gray-200 dark:bg-gray-700'"
+            @click="open = false"
+          >
+            <template #icon>
+              <component :is="item.icon" class="h-5 w-5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
+            </template>
+            {{ item.label }}
+          </FwbSidebarItem>
+        </FwbSidebarItemGroup>
 
         <FwbSidebarItemGroup border>
           <FwbSidebarItem tag="router-link" :link="{ name: 'login' }">
             <template #icon>
-              <svg class="h-5 w-5 text-gray-500 dark:text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4" />
-              </svg>
+              <LogOut class="h-5 w-5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
             </template>
             Log out
           </FwbSidebarItem>
@@ -67,10 +82,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
 
     <div class="lg:ml-64">
       <header class="sticky top-0 z-20 border-b border-gray-200 bg-white px-4 py-3 lg:hidden dark:border-gray-700 dark:bg-gray-900">
-        <FwbButton color="light" size="sm" aria-label="Open menu" @click="open = true">☰</FwbButton>
+        <FwbButton color="light" size="sm" aria-label="Open menu" @click="open = true">
+          <Menu class="h-5 w-5" aria-hidden="true" />
+        </FwbButton>
       </header>
 
-      <main class="p-4 text-gray-700 lg:p-6 dark:text-gray-300">
+      <main class="container mx-auto p-4 text-gray-700 lg:p-6 dark:text-gray-300">
         <router-view />
       </main>
     </div>
