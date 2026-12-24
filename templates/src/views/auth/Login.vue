@@ -2,8 +2,8 @@
 import { reactive } from 'vue';
 import { FwbCard, FwbInput, FwbButton, FwbAlert } from "flowbite-vue";
 import useLoginService from "@/services/auth/login";
-
 const useloginservice = reactive(useLoginService());
+
 </script>
 <template>
     <div class="h-screen w-screen flex items-center justify-center">
@@ -13,7 +13,7 @@ const useloginservice = reactive(useLoginService());
                 <fwb-alert type="danger" v-if="useloginservice.error" class="text-center">
                 Login failed. Please check your credentials.
             </fwb-alert>
-                <FwbInput label="Email" type="email" placeholder="Enter your email"
+                <FwbInput label="Username" type="text" placeholder="Enter your username"
                     v-model="useloginservice.username" />
                 <FwbInput label="Password" type="password" placeholder="Enter your password"
                     v-model="useloginservice.password" />

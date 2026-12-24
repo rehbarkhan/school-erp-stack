@@ -1,4 +1,5 @@
 import {ref } from 'vue';
+import { useRoute } from 'vue-router';
 import axios from 'axios';
 
 export default function useLoginService(){
@@ -6,16 +7,19 @@ export default function useLoginService(){
     const password = ref('');
     const loading = ref(false);
     const error = ref(false);
+    const route = useRoute();
 
     async function login() {
         loading.value = true;
         error.value = false;
         try {
-            const response = await axios.post('/api/Login', {
+            await axios.post('/api/Login', {
                 username: username.value,
                 password: password.value
             });
-            return response.data;
+            const next = route.query.next || '/app';
+            window.location.href = next;
+            
         } catch (err) {
             error.value = true;
             // throw err;
