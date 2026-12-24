@@ -14,7 +14,14 @@ for model in apps.get_app_config('api').get_models():
             basename=model_name
         )
 
+CUSTOM_MODEL_VIEWSETS=['User','Group', 'Permission']
 
+for view_name in CUSTOM_MODEL_VIEWSETS:
+    routers.register(
+        r'{}'.format(view_name),
+        getattr(views, view_name),
+        basename=view_name
+    )
 
 ROUTE_VIEWS = []
 
