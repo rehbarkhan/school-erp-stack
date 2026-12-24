@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-body {
-  background-color: #f3f4f6;
-}
-
 /* import Flowbite Vue styles */
 @import "flowbite-vue/index.css";
 

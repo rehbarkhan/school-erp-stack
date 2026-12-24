@@ -21,6 +21,8 @@ def app(request):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', index, name='index'),
+    path('api/', include('api.urls')),
     re_path(r'app/', app, name='dashboard'),
+    path('', index, name='index'),
+    
 ]

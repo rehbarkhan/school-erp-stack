@@ -8,6 +8,16 @@ const router = createRouter({
       path: '',
       component: () => import('@/views/auth/Login.vue'),
       name: 'login',
+    },{
+      path:'/app',
+      component: () => import('@/components/Layout.vue'),
+      children: [
+        {
+          path: '',
+          component: () => import('@/views/app/Dashboard.vue'),
+          name: 'dashboard'
+        }
+      ]
     }
   ],
 })
