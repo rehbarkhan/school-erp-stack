@@ -12,3 +12,8 @@
 
 /* class-based dark mode, as Flowbite uses */
 @custom-variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}

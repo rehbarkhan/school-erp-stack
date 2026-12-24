@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import './assets/main.css'
 import axios from 'axios'
 import { createApp } from 'vue'
